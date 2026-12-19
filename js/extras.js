@@ -5,7 +5,7 @@
   var IMG = (ZH ? "../" : "") + "img/bin/";
   var L = ZH ? "zh" : "en";
   // updated by tools/stamp.js from the git history before each commit
-  var BUILD = { commits: 189, days: 8 };
+  var BUILD = { commits: 200, days: 9 };
 
   // the Welcome monster as pixel art (same grid as welcome.js)
   var MON = [
@@ -87,9 +87,6 @@
         "為什麼擱置",
         "  先做了「小怪獸日記」：收集動作、記錄次數和分數。"
       ].join("\n")) },
-    { file: "wireframe", name: t("Wireframe.png", "線框稿.png"), date: "2026-12-16",
-      text: t("Step one: content and layout in grey boxes, before any style. You can still switch to it in Display settings.",
-              "第一步：先用灰階線框排好內容和架構，確定了才加上風格。在「顯示設定」還能切換回這個樣子。") },
     { file: "robin98-v0", name: t("Robin 98 v0.1.png", "Robin 98 v0.1.png"), date: "2026-12-16",
       text: t("The first Win98 round: windows, taskbar and Start menu. The boot screen, desktop icons and pixel font came in the next rounds.",
               "Win98 風格第一輪：視窗、工作列和開始選單。開機畫面、桌面圖示和像素字型是之後幾輪加上的。") },
@@ -259,6 +256,22 @@
         '<div><p class="about-name">Robin 98</p><p class="about-ver">' + t("Version 1.0", "版本 1.0") + "</p><dl>" + rows + "</dl></div></div>",
         '<button type="button" class="btn primary" data-act="close">' + t("OK", "確定") + "</button>");
     }
+    if (!about.devWired) {
+      about.devWired = true;
+      var art = about.querySelector(".about-art"), say = document.createElement("div"), taps = 0, lastTap = 0, sayT = 0;
+      say.className = "about-say"; say.hidden = true; say.setAttribute("role", "status"); art.appendChild(say);
+      art.addEventListener("click", function () {
+        var now = Date.now(), msg = "";
+        taps = now - lastTap > 2000 ? 1 : taps + 1; lastTap = now;
+        art.classList.remove("hop", "cheer"); void art.offsetWidth;
+        if (found.console && taps >= 4 && !about.devNow) msg = t("You’re already a developer.", "你已經是開發者了");
+        else if (taps >= 4 && taps < 7) msg = t((7 - taps) + " more to become a developer", "再 " + (7 - taps) + " 下就是開發者了");
+        if (taps === 7 && !found.console) { about.devNow = true; markFound("console"); petDo("happy"); art.classList.add("cheer"); msg = t("You’re a developer now!", "你現在是開發者了！"); }
+        else art.classList.add("hop");
+        if (taps >= 7) taps = 0;
+        if (msg) { say.textContent = msg; say.hidden = false; clearTimeout(sayT); sayT = setTimeout(function () { say.hidden = true; about.devNow = false; }, 2200); }
+      });
+    }
     about.showModal();
     about.querySelector(".btn.primary").focus();
   }
@@ -355,10 +368,10 @@
     cal.querySelector(".cal-now").textContent = t("Today: ", "今天：") + now.toLocaleDateString(ZH ? "zh-TW" : "en-US", { year: "numeric", month: "long", day: "numeric", weekday: "long" });
   }
 
-  /* ---------- right-click on the empty desktop: Arrange Icons, Refresh, Properties ---------- */
+  /* ---------- right-click on the empty desktop: Arrange Icons, Refresh, Display settings ---------- */
   var dm = document.createElement("div");
   dm.className = "pet-menu desk-menu"; dm.setAttribute("role", "menu"); dm.setAttribute("aria-label", t("Desktop", "桌面")); dm.hidden = true;
-  [["arrange", t("Arrange Icons", "排列圖示")], ["refresh", t("Refresh", "重新整理")], ["sep"], ["props", t("Properties", "內容")]].forEach(function (d) {
+  [["arrange", t("Arrange Icons", "排列圖示")], ["refresh", t("Refresh", "重新整理")], ["sep"], ["props", t("Display settings", "顯示設定")]].forEach(function (d) {
     if (d[0] === "sep") { var sp = document.createElement("div"); sp.className = "pet-menu-sep"; dm.appendChild(sp); return; }
     var b = document.createElement("button");
     b.type = "button"; b.className = "pet-menu-item"; b.setAttribute("role", "menuitem"); b.tabIndex = -1;
@@ -367,18 +380,34 @@
   document.body.appendChild(dm);
   var icons = document.querySelector(".desktop-icons");
   function dmClose() { dm.hidden = true; }
+  var DM_SKIP = ".window, .taskbar, .start-menu, .pet, .pet-menu, .pet-say, dialog, .cal, a, button, input, textarea, select, .desk-icon";
   document.addEventListener("contextmenu", function (e) {
-    if (e.target.closest(".window, .taskbar, .start-menu, .pet, .pet-menu, dialog, .cal, a, button, input, textarea, .desk-icon")) return;
+    if (e.target.closest(DM_SKIP)) return;
     e.preventDefault();
+    dmOpen(e.clientX, e.clientY);
+  });
+  // touch screens (iOS sends no contextmenu): a long press on an empty part of the desktop opens it too
+  var dmPress = 0, dmAt = null;
+  document.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "touch" || e.target.closest(DM_SKIP)) return;
+    dmAt = [e.clientX, e.clientY]; clearTimeout(dmPress);
+    dmPress = setTimeout(function () { dmPress = 0; if (dmAt) dmOpen(dmAt[0], dmAt[1]); }, 550);
+  });
+  document.addEventListener("pointermove", function (e) { if (dmAt && Math.abs(e.clientX - dmAt[0]) + Math.abs(e.clientY - dmAt[1]) > 10) { clearTimeout(dmPress); dmAt = null; } });
+  ["pointerup", "pointercancel"].forEach(function (ev) { document.addEventListener(ev, function () { clearTimeout(dmPress); dmAt = null; }); });
+  window.addEventListener("scroll", function () { clearTimeout(dmPress); dmAt = null; }, { passive: true });
+  function dmOpen(cx, cy) {
     markFound("desk-menu");
     var ic = icons && getComputedStyle(icons).display !== "none";  // fixed-position: offsetParent is always null
-    dm.querySelector("[data-dm=arrange]").disabled = !ic || binBusy;
+    var ar = dm.querySelector("[data-dm=arrange]");
+    ar.style.display = ic ? "" : "none";   // phones have no desktop icons: no Arrange Icons
+    ar.disabled = !ic || binBusy;
     dm.hidden = false;
     var w = dm.offsetWidth, h = dm.offsetHeight;
-    dm.style.left = Math.max(4, Math.min(innerWidth - w - 4, e.clientX)) + "px";
-    dm.style.top = Math.max(4, Math.min(innerHeight - h - 4, e.clientY)) + "px";
+    dm.style.left = Math.max(4, Math.min(innerWidth - w - 4, cx)) + "px";
+    dm.style.top = Math.max(4, Math.min(innerHeight - h - 4, cy)) + "px";
     dm.querySelector("button:not([disabled])").focus();
-  });
+  }
   document.addEventListener("pointerdown", function (e) { if (!dm.hidden && !dm.contains(e.target)) dmClose(); });
   window.addEventListener("scroll", dmClose, { passive: true });
   dm.addEventListener("keydown", function (e) {
@@ -504,13 +533,22 @@
 
   /* ---------- Task Manager: what Robin is running ---------- */
   var tm = null, cpuTimer = 0;
+  var brewed = false;
+  function coffeeProc() { return { name: t("Coffee.exe", "咖啡.exe"), kind: "coffee", cpu: 97 }; }
+  function brew() {          // Command Prompt "coffee": Coffee.exe starts eating the CPU in Task Manager
+    brewed = true;
+    if (!tm || tm.procs.some(function (p) { return p.kind === "coffee"; })) return;
+    tm.procs.forEach(function (q) { q.hung = false; }); tm.classList.remove("hung");
+    tm.procs.push(coffeeProc()); tm.sel = tm.procs.length - 1;
+    if (tm.open) { drawTm(); tick(); tm.querySelector(".tm-status").textContent = ""; }
+  }
   function openTm() {
     closeMenu();
     if (!tm) {
       var first = skills()[0], work = first ? first[1].split(/[、,;；]\s*/).slice(0, 3) : [];
       var procs = bots().map(function (b) { return { name: exe(b), kind: "bot", cpu: 0 }; })
         .concat(work.map(function (w) { return { name: exe(w), kind: "core", cpu: 0 }; }))
-        .concat([{ name: t("Coffee.exe", "咖啡.exe"), kind: "coffee", cpu: 97 }]);
+        .concat(brewed ? [coffeeProc()] : []);
       tm = makeDialog("tm-dlg", "tm-title", "tm tm-graph", t("Robin Task Manager", "Robin 工作管理員"),
         '<div class="tm-body"><div class="tm-perf"><canvas width="440" height="64" aria-hidden="true"></canvas><p class="tm-cpu"></p></div>' +
         '<div class="tm-head" aria-hidden="true"><span>' + t("Process", "處理程序") + "</span><span>" + t("Status", "狀態") + "</span><span>CPU</span></div>" +
@@ -566,11 +604,11 @@
         tm.classList.add("hung"); drawTm(); tick();
         status.textContent = t("Robin is not responding...", "晨瑋沒有回應……");
         petDo("nap");
-        setTimeout(function () {
+        setTimeout(function () {          // no coffee, no power: it stays low until more is brewed in Command Prompt
+          if (tm.procs.some(function (q) { return q.kind === "coffee"; })) return;   // brewed again in the meantime
           tm.procs.forEach(function (q) { q.hung = false; });
-          tm.procs.push(p); tm.sel = tm.procs.length - 1; p.cpu = 97;
           tm.classList.remove("hung"); drawTm(); tick();
-          status.textContent = t(p.name + " restarted by itself.", "「" + p.name + "」已自動重新啟動。");
+          status.textContent = t("No coffee: Robin is running on fumes. Brew some in Command Prompt.", "沒有咖啡，晨瑋只剩一點力氣。到命令提示字元泡一杯吧。");
           petDo("wake");
         }, 3000);
       });
@@ -642,7 +680,8 @@
       var out = cmd.querySelector(".cmd-out"), ps = out.querySelectorAll("p"), head = ps[ps.length - 3 - CHEATS.length * 3];
       setTimeout(function () { if (head) out.scrollTop += head.getBoundingClientRect().top - out.getBoundingClientRect().top; }, 0);   // long list: start reading at its top
     }
-    else if (c === "coffee") { markFound("cmd-coffee"); print(t("Brewing... done. The monster is bringing it over.", "沖泡中…… 完成。小怪獸幫你端過去了。")); petDo("happy"); }
+    else if (c === "konami") { print("\u2191 \u2191 \u2193 \u2193 \u2190 \u2190 \u2192 \u2192 A B"); markFound("konami"); setTimeout(function () { cmd.close(); party(); }, 500); }
+    else if (c === "coffee") { markFound("cmd-coffee"); print(t("Brewing... done. The monster is bringing it over.", "沖泡中…… 完成。小怪獸幫你端過去了。")); print(t("Coffee.exe is now running in the background.", "咖啡.exe 已在背景執行。")); brew(); petDo("happy"); }
     else if (c === "date" || c === "time") print(new Date().toLocaleString(ZH ? "zh-TW" : "en-US", { dateStyle: "full", timeStyle: "short" }));
     else if (c === "ver") print("Robin 98 [" + t("Version", "版本") + " 1.0]");
     else if (c === "cls") { cmd.querySelector(".cmd-out").innerHTML = ""; }
@@ -695,7 +734,9 @@
     "   2026-12-19　網址改為 chenweihe.work；用 Google Analytics 統計瀏覽人數",
     "   2026-12-19　手機：工作列只留「開始」，開始變成大圖示的全螢幕畫面；視窗只留關閉鈕",
     "   2026-12-19　小怪獸也來到手機（尺寸小一點），手機版也能把牠丟進資源回收筒",
-    "   2026-12-19　平板：視窗的按鈕、拖曳和縮放都能用手指操作"
+    "   2026-12-19　平板：視窗的按鈕、拖曳和縮放都能用手指操作",
+    "   2026-12-20　歡迎頁第一張卡片改為代表作「AI 營運自動化」，並排在案例第一個",
+    "   2026-12-20　彩蛋增為 16 個，手機和平板也都找得到（桌面長按、命令提示字元、關於 Robin 98、夜間模式）"
   ] : [
     "Robin 98 spec  v1.0",
     "========================================",
@@ -741,7 +782,9 @@
     "   2026-12-19  Moved to chenweihe.work; Google Analytics counts visits",
     "   2026-12-19  Phones: only Start on the taskbar, and Start is a full-screen page of big icons; windows keep only Close",
     "   2026-12-19  The monster comes to phones too (a bit smaller), Recycle Bin egg included",
-    "   2026-12-19  Tablets: window buttons, dragging and resizing work with a finger"
+    "   2026-12-19  Tablets: window buttons, dragging and resizing work with a finger",
+    "   2026-12-20  Welcome now leads with the featured case, AI operations automation; it is also first in Selected work",
+    "   2026-12-20  16 easter eggs now, all of them on phones and tablets too (long-press the desktop, Command Prompt, About Robin 98, Night mode)"
   ];
   /* cheat codes: a hint first, the answer on request; a box is ticked once this visitor has done it */
   var CHEATS = [
@@ -756,23 +799,25 @@
     ["nsfw", t("Don\u2019t open NSFW", "不要點 NSFW"),
       t("Open the NSFW folder and keep clicking the warnings. See what happens.", "點 NSFW 資料夾，再一直點跳出來的警告視窗，看看會發生什麼事。")],
     ["konami", t("A classic code", "經典祕技"),
-      t("Type \u2191 \u2191 \u2193 \u2193 \u2190 \u2190 \u2192 \u2192 A B on the keyboard for a party.", "用鍵盤輸入 ↑ ↑ ↓ ↓ ← ← → → A B，開派對。")],
+      t("Type \u2191 \u2191 \u2193 \u2193 \u2190 \u2190 \u2192 \u2192 A B on the keyboard for a party (no keyboard: type konami in Command Prompt).", "用鍵盤輸入 ↑ ↑ ↓ ↓ ← ← → → A B，開派對（沒有鍵盤：在命令提示字元輸入 konami）。")],
     ["clock", t("The clock does more than tell time", "時鐘不只會報時"),
       t("Click the clock at the bottom right for a calendar. Today has the monster on it.", "點工作列右下角的時鐘，會打開日曆，今天那一格是小怪獸。")],
     ["desk-menu", t("The desktop has a right-click menu", "桌面也能按右鍵"),
-      t("Right-click an empty part of the desktop: Arrange icons, Refresh, Properties.", "在桌面空白處按右鍵：排列圖示、重新整理、內容。")],
+      t("Right-click an empty part of the desktop (long-press on touch screens): Arrange icons, Refresh, Display settings.", "在桌面空白處按右鍵（觸控螢幕長按）：排列圖示、重新整理、顯示設定。")],
     ["bin", t("Something is in the Recycle Bin", "資源回收筒裡有東西"),
       t("Open the Recycle Bin for screenshots of earlier versions of this site, then try to empty it.", "打開資源回收筒，看這個網站的舊版截圖，再試著清空它。")],
     ["coffee", t("Task Manager", "工作管理員"),
-      t("Open Task Manager, select Coffee.exe and press End Task.", "打開工作管理員，選「咖啡.exe」按「結束工作」。")],
+      t("Brew coffee in Command Prompt first, then open Task Manager, select Coffee.exe and press End Task.", "先在命令提示字元泡咖啡，再打開工作管理員，選「咖啡.exe」按「結束工作」。")],
     ["cmd-coffee", t("The Command Prompt makes coffee", "命令提示字元會泡咖啡"),
       t("Open the Command Prompt and type coffee. Type help for every command.", "打開命令提示字元，輸入 coffee。輸入 help 可以看全部指令。")],
     ["cheat", t("The Command Prompt knows the cheats", "命令提示字元知道金手指"),
       t("Type cheat in the Command Prompt: every cheat code, with the answers.", "在命令提示字元輸入 cheat，列出全部金手指和答案。")],
     ["wire", t("How this site started", "這個網站最早的樣子"),
       t("Start menu \u2192 Display settings, choose Wireframe.", "開始選單 → 顯示設定，選「線框稿」。")],
+    ["night", t("Night mode isn\u2019t ready", "夜間模式還沒好"),
+      t("Start menu \u2192 Display settings, tap the greyed-out Night option 3 times.", "開始選單 → 顯示設定，連點反灰的「夜間」3 次。")],
     ["console", t("For engineers", "給工程師"),
-      t("Open your browser\u2019s developer tools, read the console and do what it says.", "打開瀏覽器的開發者工具，看主控台，照著做。")],
+      t("Open your browser\u2019s developer tools, read the console and do what it says. Or open About Robin 98 and tap the monster 7 times.", "打開瀏覽器的開發者工具，看主控台，照著做；或在「關於 Robin 98」連點小怪獸 7 次。")],
     ["pet-bin", t("The monster doesn\u2019t want to be recycled", "小怪獸不想被回收"),
       t("Drag the monster onto the Recycle Bin and let go. Whether it comes back out is up to you. (On a phone, open Start first.)", "把小怪獸拖到資源回收筒丟進去，要不要放牠出來，由你決定。（手機請先打開「開始」）")]
   ];

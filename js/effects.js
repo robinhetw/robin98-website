@@ -216,7 +216,8 @@
   });
   function restore(id) {
     var w = id && document.getElementById(id);
-    if (w && w.classList.contains("window")) w.classList.remove("minimized", "closed");
+    if (w && !w.classList.contains("window")) w = w.closest(".window");
+    if (w) w.classList.remove("minimized", "closed");
     syncRestore();
   }
   document.addEventListener("click", function (e) {
@@ -360,6 +361,18 @@
       "</div>";
     document.body.appendChild(dlg);
     dlg.addEventListener("change", function () { dlg.classList.toggle("pv-wire", chosen() === "wire"); });
+    // the greyed-out Night option: 3 taps and the monster goes to bed (pointerdown: disabled inputs get no click)
+    var nightTaps = 0, nightLast = 0;
+    dlg.addEventListener("pointerdown", function (ev) {
+      var lab = ev.target.closest(".radio.disabled"); if (!lab) return;
+      var now = Date.now(); nightTaps = now - nightLast > 2000 ? 1 : nightTaps + 1; nightLast = now;
+      if (nightTaps < 3) return;
+      nightTaps = 0;
+      var note = dlg.querySelector("#soon-note");
+      note.textContent = t("Night mode isn\u2019t ready yet. I\u2019m off to bed\u2026", "夜間模式還沒做好，我先去睡了……"); note.classList.add("said");
+      window.dispatchEvent(new CustomEvent("robin98-found", { detail: "night" }));
+      window.dispatchEvent(new CustomEvent("robin98-pet-do", { detail: "night" }));
+    });
     function chosen() { var r = dlg.querySelector('input[name="theme"]:checked'); return r ? r.value : "98"; }
     function apply() {
       var pet = dlg.querySelector("input[name=pet]").checked;
@@ -379,6 +392,7 @@
   function openDisplay() {
     if (!dlg) buildDialog();
     dlg.querySelector('input[value="98"]').checked = true;
+    var sn = dlg.querySelector("#soon-note"); sn.textContent = t("Coming soon", "即將推出"); sn.classList.remove("said");
     dlg.classList.remove("pv-wire");
     var petOff = false; try { petOff = localStorage.getItem("robin98-pet") === "off"; } catch (e) {}
     dlg.querySelector("input[name=pet]").checked = !petOff;

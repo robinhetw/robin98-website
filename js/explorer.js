@@ -63,6 +63,20 @@
     });
   });
 
+  /* links from elsewhere (Welcome card, AI demos) to a case: bring the window into view, then show the case */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#case-"]');
+    if (!a || tree.contains(a)) return;
+    var el = document.getElementById(a.getAttribute("href").slice(1));
+    if (!el || !root.contains(el)) return;
+    e.preventDefault();
+    if (!phone.matches) {
+      var w = root.closest(".window") || root;
+      w.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+    go(el);
+  });
+
   /* keyboard: arrows move through the visible tree items, left/right close/open a folder */
   tree.addEventListener("keydown", function (e) {
     var vis = links.filter(function (a) { return a.offsetParent !== null; }), i = vis.indexOf(document.activeElement);

@@ -178,7 +178,7 @@
     scale = r.w / PW; x = r.x; y = Math.max(r.y, -r.h); // a fast scroll: drop in from the top edge
     paint({ ant: 0 }); place(); show(true);
     arc(function () { return { x: clampX(r.x + r.w / 2 - PW / 2), y: ground(), s: 1 }; }, 750, 90, function () {
-      state = "roam"; hopUntil = performance.now() + 360; if (!cheatAt) cheatAt = performance.now() + 90000; choose(); lastSay = performance.now() - 8000; section = ""; readSection(); check();
+      state = "roam"; hopUntil = performance.now() + 360; if (!hints && !menuUsed) nextHint = performance.now() + 5000; if (!cheatAt) cheatAt = performance.now() + 90000; choose(); lastSay = performance.now() - 8000; section = ""; readSection(); check();
       var said = false; try { said = sessionStorage.getItem("robin98-pet-hi") === "1"; sessionStorage.setItem("robin98-pet-hi", "1"); } catch (e) {}
       if (!said) setTimeout(function () { if (state === "roam") talk(t("Hi! I'm out for a walk.", "嗨！我出來散散步。"), 3500); }, 400);
     });
@@ -676,6 +676,7 @@
     if (e.detail === "nap") pose("nap", 0);
     else if (e.detail === "wake") { endPose("nap"); hopUntil = performance.now() + 360; }
     else if (e.detail === "happy") { pose("dance", 1500); heart(2); }
+    else if (e.detail === "night") { seen("nap"); pose("nap", 12000); }
   });
 
   /* ---------- every frame ---------- */
@@ -737,8 +738,8 @@
         pose("watch", 0);
         if (!said["sec-refs"] && !pending) pending = function () { if (document.querySelector(".rp:not(.paused)")) once("sec-refs", SECTIONS.refs[2]); };
       } else if (!rpOn) endPose("watch");
-      // standing still and never asked for more: a reminder, at most 3 times, a minute apart
-      if (!menuUsed && hints < 3 && !task && !pending && now > nextHint && now - lastMove < 25000 && now - lastSay > 12000 && act !== "walk" && !say.classList.contains("on")) hint();
+      // never asked for more: a reminder 5 s after it first comes out, then at most twice more, a minute apart
+      if (!menuUsed && hints < 3 && !task && (!pending || !hints) && now > nextHint && now - lastMove < 25000 && now - lastSay > (hints ? 12000 : 6000) && !say.classList.contains("on")) hint();
       if (pending && (!task || task.type === "pose") && !document.querySelector("dialog[open]") && now - lastSay > 12000 && !say.classList.contains("on")) { var pd = pending; pending = null; pd(); }
       if (cheatAt && now > cheatAt && !cheatSay) { cheatAt = Infinity; if (!cheatTold()) { cheatMark(); cheatSay = [t("Looking for easter eggs? Spec.txt has a Cheat codes tab.", "想找彩蛋嗎？「規格書.txt」裡有一個「金手指」分頁。"), false]; } }
       if (cheatSay && !pending && !task && menu.hidden && !document.querySelector("dialog[open]") && now - lastSay > 4000 && !say.classList.contains("on")) {

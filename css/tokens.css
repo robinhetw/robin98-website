@@ -34,7 +34,11 @@
   --size-ui: .875rem;
   --size-body: 1rem;
   /* layout */
-  --taskbar-h: 44px;
+  --taskbar-h: calc(44px + var(--safe-b));
+  /* iPhone rounded corners and home bar: 0 everywhere else */
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
   --page-max: 1100px;
 }
 

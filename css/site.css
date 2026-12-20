@@ -2,7 +2,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-padding-top:1rem}
 body{font-family:var(--font-body);font-size:var(--size-body);line-height:1.6;color:var(--text);
-  background:var(--desktop);padding:1.5rem 1rem calc(var(--taskbar-h) + 1.5rem)}
+  background:var(--desktop);padding:1.5rem calc(1rem + var(--safe-r)) calc(var(--taskbar-h) + 1.5rem) calc(1rem + var(--safe-l))}
 a{color:var(--select)}
 :focus-visible{outline:2px dotted var(--dark);outline-offset:2px}
 [hidden]{display:none !important}
@@ -18,7 +18,7 @@ section.window{scroll-margin-top:1rem}
 
 /* ---------- taskbar + start menu ---------- */
 .taskbar{position:fixed;left:0;right:0;bottom:0;z-index:100;height:var(--taskbar-h);display:flex;align-items:center;gap:4px;
-  padding:3px 4px;background:var(--face);box-shadow:inset 0 1px var(--light),inset 0 2px var(--hilight);font-family:var(--font-ui)}
+  padding:3px calc(4px + var(--safe-r)) calc(3px + var(--safe-b)) calc(4px + var(--safe-l));background:var(--face);box-shadow:inset 0 1px var(--light),inset 0 2px var(--hilight);font-family:var(--font-ui)}
 .start-btn{min-width:0;padding:.25rem .6rem;font-weight:700;gap:.35rem}
 .logo-mark{display:block;image-rendering:pixelated}
 .task-items{display:flex;gap:4px;flex:1;min-width:0}
@@ -34,7 +34,7 @@ section.window{scroll-margin-top:1rem}
 .lang [aria-current]{font-weight:700}
 .clock{min-width:4.5em;text-align:right;font-variant-numeric:tabular-nums}
 
-.start-menu{position:fixed;left:4px;bottom:calc(var(--taskbar-h) - 2px);z-index:101;display:flex;min-width:240px}
+.start-menu{position:fixed;left:calc(4px + var(--safe-l));bottom:calc(var(--taskbar-h) - 2px);z-index:101;display:flex;min-width:240px}
 .start-side{writing-mode:vertical-rl;transform:rotate(180deg);background:linear-gradient(0deg,var(--title-from),var(--title-to));
   color:var(--hilight);font:700 1.25rem/1 var(--font-ui);padding:.5rem .3rem;letter-spacing:.02em}
 .start-side b{color:var(--light);font-weight:400}
@@ -143,7 +143,7 @@ body>footer{max-width:var(--page-max);margin:1.5rem auto 0;color:var(--hilight);
   .cases .case:nth-child(3){grid-column:1/-1}
 }
 @media (max-width:760px){
-  body{padding:.75rem .5rem calc(var(--taskbar-h) + 1rem)}
+  body{padding:.75rem calc(.5rem + var(--safe-r)) calc(var(--taskbar-h) + 1rem) calc(.5rem + var(--safe-l))}
   main{gap:1rem}
   .task-items{display:none}
   .window-body,#hero .window-body{padding:1rem}
@@ -1103,7 +1103,7 @@ dialog.egg-ask{max-width:min(380px,calc(100vw - 1rem));overflow:visible}
 .egg-ask-3 .title-bar{background:linear-gradient(90deg,#8a0000,#d23c3c)}
 .egg-ask-3 .egg-yes::before{content:"⚠ " / ""}
 @keyframes egg-shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
-.egg-toast{position:fixed;right:12px;bottom:calc(var(--taskbar-h) + 12px);z-index:150;padding:6px 12px;background:var(--tooltip);color:var(--text);
+.egg-toast{position:fixed;right:calc(12px + var(--safe-r));bottom:calc(var(--taskbar-h) + 12px);z-index:150;padding:6px 12px;background:var(--tooltip);color:var(--text);
   border:1px solid var(--dark);box-shadow:2px 2px 0 rgba(0,0,0,.3);font:var(--size-ui)/1.4 var(--font-ui);animation:egg-in .12s steps(2)}
 @media (prefers-reduced-motion:reduce){.egg-ask-2{animation:none}.egg-yes{transition:none}}
 /* phones: the NSFW folder lives on the taskbar (same three questions, no running away) */
@@ -1230,7 +1230,7 @@ dialog.about-dlg{max-width:min(460px,calc(100vw - 1rem))}
 .confetti i:nth-child(3n){animation-timing-function:steps(24)}
 .clock[role=button]{cursor:pointer;padding:0 2px}
 .clock[role=button]:focus-visible{outline:1px dotted #000;outline-offset:1px}
-.cal{position:fixed;right:4px;bottom:calc(var(--taskbar-h) + 4px);z-index:140;width:248px}
+.cal{position:fixed;right:calc(4px + var(--safe-r));bottom:calc(var(--taskbar-h) + 4px);z-index:140;width:248px}
 .cal[hidden]{display:none}
 .cal-body{padding:.5rem .6rem .6rem;font:var(--size-ui)/1.4 var(--font-ui)}
 .cal-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.4rem}
@@ -1464,7 +1464,7 @@ dialog.spec-dlg{max-width:min(620px,calc(100vw - 1rem))}
 .start-menu .sm-h{display:none}
 @media (max-width:760px),(max-height:499px){
   .taskbar .task-items{display:none}
-  .start-menu{left:0;right:0;top:0;bottom:var(--taskbar-h);min-width:0;z-index:99;display:block;overflow-y:auto;overscroll-behavior:contain;padding:4px}
+  .start-menu{left:0;right:0;top:0;bottom:var(--taskbar-h);min-width:0;z-index:99;display:block;overflow-y:auto;overscroll-behavior:contain;padding:4px calc(4px + var(--safe-r)) 4px calc(4px + var(--safe-l))}
   .start-menu .start-side,.start-menu .sep{display:none}
   .start-menu ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));align-content:start;gap:2px;padding:4px 4px 52px}  /* room to scroll the last row above the monster on the taskbar */
   .start-menu li{order:var(--o);min-width:0}

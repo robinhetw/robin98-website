@@ -343,7 +343,7 @@
         t("Display settings", "顯示設定") + '</h2>' +
         '<div class="title-bar-controls"><button type="button" class="ctl ctl-close ctl-btn" data-act="cancel" aria-label="' + t("Close", "關閉") + '"></button></div></div>' +
       '<div class="dialog-body">' +
-        '<div class="monitor hero-art" aria-hidden="true"></div>' +
+        '<div class="monitor mon-art" aria-hidden="true"></div>' +
         '<fieldset class="group"><legend>' + t("Look", "外觀") + "</legend>" +
           '<label class="radio"><input type="radio" name="theme" value="98" /> ' + t("Robin 98 (retro)", "Robin 98（復古）") + "</label>" +
           '<label class="radio"><input type="radio" name="theme" value="wire" /> ' + t("Wireframe (how this site was planned)", "線框稿（這個網站的規劃稿）") + "</label>" +

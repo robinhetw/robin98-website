@@ -41,4 +41,6 @@
   --safe-r: env(safe-area-inset-right, 0px);
   --page-max: 1100px;
 }
+/* in-app browsers (LINE, Instagram, Facebook, Threads, WeChat) already keep their own toolbar under the page */
+:root.inapp { --safe-b: 0px; }
 

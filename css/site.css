@@ -18,7 +18,7 @@ section.window{scroll-margin-top:1rem}
 
 /* ---------- taskbar + start menu ---------- */
 .taskbar{position:fixed;left:0;right:0;bottom:0;z-index:100;height:var(--taskbar-h);display:flex;align-items:center;gap:4px;
-  padding:3px calc(4px + var(--safe-r)) calc(3px + var(--safe-b)) calc(4px + var(--safe-l));background:var(--face);box-shadow:inset 0 1px var(--light),inset 0 2px var(--hilight);font-family:var(--font-ui)}
+  padding:3px calc(4px + var(--safe-r)) calc(3px + var(--safe-b)) calc(4px + var(--safe-l));background:linear-gradient(to top,#000 var(--safe-b),var(--face) var(--safe-b));box-shadow:inset 0 1px var(--light),inset 0 2px var(--hilight);font-family:var(--font-ui)}
 .start-btn{min-width:0;padding:.25rem .6rem;font-weight:700;gap:.35rem}
 .logo-mark{display:block;image-rendering:pixelated}
 .task-items{display:flex;gap:4px;flex:1;min-width:0}

@@ -832,14 +832,6 @@ a.ex-node[aria-current]>span:last-child{background:var(--select);color:#fff}
   #work .case ul.work-links{grid-template-columns:1fr}
   #work .wl-desc{border-top:0;padding-top:2px}
 }
-/* featured case: problem, approach, checks, result; labels left, text right */
-#work .case-story{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px;margin:0;max-width:40em;line-height:1.7}
-#work .case-story dt{font-weight:700;color:#000080}
-#work .case-story dd{margin:0;text-wrap:pretty}
-@media (max-width:1023px){
-  #work .case-story{display:block}
-  #work .case-story dd+dt{margin-top:12px}
-}
 /* 9: folder tabs open/close their articles */
 .ex-content .group-title button{all:unset;display:flex;align-items:center;gap:.35rem;cursor:pointer}
 .ex-content .group-title button:focus-visible{outline:1px dotted var(--text);outline-offset:2px}

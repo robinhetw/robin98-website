@@ -817,13 +817,19 @@ a.ex-node[aria-current]>span:last-child{background:var(--select);color:#fff}
 /* 4: no single character left on the last line */
 #work .case li,#work .kpi,#work .wl-desc,.about p{text-wrap:pretty}
 /* 7: side projects as a list: names left, one line of description right */
-#work .case ul.work-links{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:0;max-width:none}
+#work .case ul.work-links{display:grid;grid-template-columns:minmax(150px,180px) minmax(0,1fr);gap:0;max-width:none}
 #work .work-links li{display:contents}
 #work .work-links li::before{content:none}
 #work .wl-names,#work .wl-desc{padding:10px 0;border-top:1px solid #e1e6ef}
 #work .work-links li:first-child>span{border-top:0;padding-top:0}
 #work .wl-names{display:flex;flex-direction:column;gap:4px;padding-right:16px}
 #work .wl-desc{color:#333;line-height:1.6}
+#work .wl-git{white-space:nowrap}
+/* tablets: the folder tree leaves too little room for two columns */
+@media (max-width:1023px){
+  #work .case ul.work-links{grid-template-columns:1fr}
+  #work .wl-desc{border-top:0;padding-top:2px}
+}
 /* 9: folder tabs open/close their articles */
 .ex-content .group-title button{all:unset;display:flex;align-items:center;gap:.35rem;cursor:pointer}
 .ex-content .group-title button:focus-visible{outline:1px dotted var(--text);outline-offset:2px}

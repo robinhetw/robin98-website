@@ -5,7 +5,7 @@
   var IMG = (ZH ? "../" : "") + "img/bin/";
   var L = ZH ? "zh" : "en";
   // updated by tools/stamp.js from the git history before each commit
-  var BUILD = { commits: 210, days: 11 };
+  var BUILD = { commits: 211, days: 11 };
 
   // the Welcome monster as pixel art (same grid as welcome.js)
   var MON = [

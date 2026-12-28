@@ -518,7 +518,7 @@ function t(en, zh) { return ZH ? zh : en; }
     d.msg("bot", d.frag(d.node("p", "", t("Ready to check how the other bots did?", "要檢查其他機器人的狀況嗎？")),
       d.choices([[CHECK, true, function () {
         d.msg("me", CHECK);
-        d.typing(t("Reading what 13 bots did", "讀取 13 個機器人的紀錄"), 1600, report);
+        d.typing(t("Reading what the other bots did", "讀取其他機器人的紀錄"), 1600, report);
       }]])));
   }
   d.replayBtn.addEventListener("click", function () { start(); d.focusChoice(); });

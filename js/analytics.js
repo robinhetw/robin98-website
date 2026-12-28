@@ -1,7 +1,7 @@
 /* Visitor counts with Google Analytics 4. Only on the live domain; the library loads after the page has,
    so it never slows the first screen. ?notrack in the address turns it off in this browser (for the
    site owner's own visits), ?track turns it back on. Events: résumé download, LinkedIn, language switch,
-   AI demo tried, case opened, monster diary, cheat codes, easter eggs found, phone Start screen opened. */
+   AI demo tried, case opened, project site or GitHub link opened, monster diary, cheat codes, easter eggs found, phone Start screen opened. */
 (function () {
   var ID = "G-9T5ZQ7ELEJ", KEY = "robin98-notrack";   // personal GA4 measurement ID; empty = off
   var q = location.search;
@@ -36,6 +36,11 @@
     if (el.closest("#hero")) return "welcome";
     return "page";
   }
+  // same id in both languages: the repo name for my own projects, otherwise the site's address
+  function project(a) {
+    var p = a.pathname.split("/");
+    return a.hostname === "github.com" ? p[2] : a.hostname === "robinhetw.github.io" ? p[1] : a.hostname;
+  }
   var tried = {};
   document.addEventListener("click", function (e) {
     var a = e.target.closest("a[href]"), href = a ? a.getAttribute("href") : "";
@@ -43,6 +48,8 @@
     else if (a && /linkedin\.com/.test(href)) send("linkedin_click", { place: place(a) });
     else if (a && a.closest(".lang")) send("language_switch", { to: lang === "en" ? "zh" : "en" });
     else if (a && /^#case-\d+$/.test(href)) send("case_open", { case_id: href.slice(1) });
+    else if (a && /^https:\/\/github\.com\/robinhetw\//.test(href)) send("github_click", { project: project(a) });
+    else if (a && /^https:/.test(href) && a.closest("#work")) send("project_click", { project: project(a) });
     var d = e.target.closest(".demo button");
     if (d) { var id = d.closest(".demo").id; if (!tried[id]) { tried[id] = 1; send("demo_try", { demo: id }); } }   // once per demo per visit
     if (e.target.closest("#spec-tab1")) send("cheats_open");

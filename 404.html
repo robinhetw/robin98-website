@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" class="theme-98">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Page not found | Chen Wei He</title>
+    <meta name="robots" content="noindex" />
+    <!-- GitHub Pages shows this file for any missing address, so every path here starts with / -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/tokens.css?v=5df0b618" />
+    <link rel="stylesheet" href="/css/win98.css?v=74613a17" />
+    <script>
+      // addresses under /zh/ get the Chinese text; everything else, or no JavaScript, stays English
+      if (/^\/zh(\/|$)/.test(location.pathname)) {
+        document.documentElement.lang = "zh-Hant";
+        document.title = "找不到這個頁面｜何晨瑋";
+      }
+    </script>
+    <style>
+      :root{--cursor-arrow:default;--cursor-hand:pointer}
+      *{box-sizing:border-box}
+      body{margin:0;min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:1fr auto;place-items:center;gap:1rem;padding:1rem 0 0;overflow-x:hidden;background:var(--desktop);font:var(--size-body)/1.6 var(--font-body)}
+      main{width:calc(100% - 2rem);max-width:420px}
+      .ground{--px:6px;width:100%;height:calc(22*var(--px) + 4px);overflow:hidden}  /* --px: size of one monster pixel */
+      .ground canvas{display:block;width:calc(15*var(--px));height:calc(22*var(--px));margin-top:4px;image-rendering:pixelated}
+      @media (max-width:760px),(max-height:499px){.ground{--px:5px}}
+      .row{display:flex;gap:1rem;align-items:flex-start;padding:1.25rem 1rem 1rem}
+      .err{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#c00000;color:#fff;font:700 1.75rem/1 var(--font-ui);box-shadow:1px 1px 0 var(--dark)}
+      h1{margin:0 0 .25rem;font-size:1.125rem;line-height:1.4}
+      p{margin:0;text-wrap:pretty}
+      .go{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding:0 1rem 1rem}
+      .go .btn{min-height:44px}
+      html[lang="en"] .zh,html[lang="zh-Hant"] .en{display:none}
+    </style>
+  </head>
+  <body>
+    <main class="window">
+      <div class="title-bar"><p class="title-bar-text">Robin 98</p></div>
+      <div class="en" lang="en">
+        <div class="row"><span class="err" aria-hidden="true">×</span><div><h1>Page not found (404)</h1><p>The address may be wrong or out of date.</p></div></div>
+        <div class="go"><a class="btn primary" href="/">Home</a></div>
+      </div>
+      <div class="zh" lang="zh-Hant">
+        <div class="row"><span class="err" aria-hidden="true">×</span><div><h1>找不到這個頁面（404）</h1><p>網址可能打錯或已經失效。</p></div></div>
+        <div class="go"><a class="btn primary" href="/zh/">回首頁</a></div>
+      </div>
+    </main>
+    <div class="ground" aria-hidden="true"><canvas id="pet" width="15" height="22"></canvas></div>
+    <script>
+      // the Home button counts down from 10 and then opens the home page by itself;
+      // a click, a tap or a key anywhere on the page stops it
+      (function () {
+        if (/^\/(zh\/?)?$/.test(location.pathname)) return;   // never loop if a home page itself is missing
+        var zh = document.documentElement.lang !== "en", home = document.querySelector((zh ? ".zh" : ".en") + " .primary");
+        var plain = home.textContent, left, timer;
+        function show() { home.textContent = plain + (zh ? "（" + left + " 秒）" : " (" + left + "s)"); }
+        function end() { clearInterval(timer); home.textContent = plain; }
+        function begin() {
+          clearInterval(timer); left = 10; show();
+          home.style.minWidth = Math.ceil(home.getBoundingClientRect().width) + "px";   // same size while the number changes
+          timer = setInterval(function () {
+            if (document.hidden) return;   // waits while the tab is in the background
+            if (--left > 0) show();
+            else { clearInterval(timer); location.replace(home.href); }   // replace: Back does not return here
+          }, 1000);
+        }
+        ["pointerdown", "keydown", "click"].forEach(function (type) { document.addEventListener(type, end); });
+        addEventListener("pageshow", function (e) { if (e.persisted) begin(); });
+        begin();
+      })();
+    </script>
+    <script>
+      // the monster from the home page walks along the bottom with a 404 sign (decoration only)
+      (function () {
+        var cv = document.getElementById("pet"), g = cv.getContext("2d"), off = false;
+        try { off = localStorage.getItem("robin98-pet") === "off"; } catch (e) {}   // switched off in Display settings
+        if (off) { cv.remove(); return; }
+        var SIGN = ["X.X.XXX.X.X", "X.X.X.X.X.X", "XXX.X.X.XXX", "..X.X.X...X", "..X.XXX...X"];
+        var ANT = [[".X.........X.", "..X.......X.."], ["..X.......X..", "..X.......X.."]];
+        var BODY = ["...XXXXXXX...", "..XXXXXXXXX..", ".XXXXXXXXXXX.", ".XXXXXXXXXXX.", ".XXXXXXXXXXX.", ".XXXXXXXXXXX.", ".XXXXXXXXXXX.", ".XXXXXXXXXXX.", ".XX.XX.XX.XX."];
+        function box(c, x, y, w, h) { g.fillStyle = c; g.fillRect(x, y, w, h); }
+        function rows(list, x, y, c) { list.forEach(function (row, j) { for (var i = 0; i < row.length; i++) if (row[i] === "X") box(c, x + i, y + j, 1, 1); }); }
+        function paint(ant, look, blink) {
+          g.clearRect(0, 0, 15, 22);
+          box("#23212c", 0, 0, 15, 9); box("#fff", 1, 1, 13, 7); rows(SIGN, 2, 2, "#c00000");
+          box("#23212c", 7, 9, 1, 4);
+          rows(ANT[ant], 1, 11, "#d77757"); rows(BODY, 1, 13, "#d77757");
+          [4, 9].forEach(function (x) { box("#23212c", x + look, blink ? 17 : 16, 2, blink ? 1 : 2); });
+          box("#23212c", 6, 19, 3, 1);
+        }
+        function room() { return cv.parentNode.clientWidth - cv.offsetWidth; }
+        function put(x, lift) { cv.style.transform = "translate(" + Math.round(x) + "px," + -lift + "px)"; }
+        if (!window.requestAnimationFrame || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          var still = function () { put(room() / 2, 0); };
+          paint(1, 0, false); still(); addEventListener("resize", still); return;
+        }
+        var x = room() / 2, dir = 1, last = 0, turn = 0, rest = 0, blinkAt = 2000;
+        function step(now) {
+          var dt = Math.min(.05, (now - last) / 1000), max = room(), ant = 0, look = dir;
+          last = now;
+          if (!turn) turn = now + 5000;
+          if (now > turn) { rest = now + 2100; turn = now + 7000 + Math.random() * 5000; if (Math.random() < .4) dir = -dir; }
+          if (now < rest) look = Math.floor(now / 700) % 2 ? -1 : 1;   // stops and looks around
+          else {
+            x += dir * 42 * dt; ant = Math.floor(now / 250) % 2;
+            if (x >= max) { x = max; dir = -1; } else if (x <= 0) { x = 0; dir = 1; }
+          }
+          if (now > blinkAt + 150) blinkAt = now + 2500 + Math.random() * 2500;
+          paint(ant, look, now > blinkAt); put(x, ant * 2);
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      })();
+    </script>
+    <script src="/js/analytics.js?v=482e74a3" defer></script>
+  </body>
+</html>

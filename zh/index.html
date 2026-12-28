@@ -142,7 +142,7 @@
         <div class="ex-head" aria-hidden="true">內容 - 'C:\Robin'</div>
         <div class="ex-hero" aria-hidden="true">
           <img class="ex-globe" src="../img/ex-globe.png" width="64" height="64" alt="">
-          <div><p class="ex-word">Selected work</p><p class="ex-hero-title">產品與 AI・前端與設計</p></div>
+          <div><p class="ex-word">精選案例</p><p class="ex-hero-title">產品與 AI・前端與設計</p></div>
         </div>
         <h3 class="group-title" id="g-1"><span class="mi mi-folder" aria-hidden="true"></span>產品與 AI</h3>
           <article class="case" id="case-2" aria-labelledby="case-2-t">
@@ -154,8 +154,8 @@
             <p class="kpi"><b>24</b> 項日常工作已自動化</p>
             <ul>
                 <li>客服日報最花時間，所以先做，從 1 小時以上縮短到約 10 分鐘。後來客服紀錄、月報和客戶進度更新也陸續自動化。</li>
-                <li>一開始都用 Claude Code，後來把同事也要用的改成 Grok 機器人，在 Slack 就能用。程式是 AI 寫的，我負責設計流程和測試。</li>
-                <li>客服紀錄寫錯很難發現，所以要我確認才會寫入。日報也是我看過才寄。</li>
+                <li>一開始都用 Claude Code，後來把同事也要用的改成 Grok 機器人，在 Slack 就能用。實作交給 AI，我負責拆解流程、訂驗收標準與測試。</li>
+                <li>因為客服紀錄寫錯很難察覺，寫入紀錄和寄出日報前都保留人工確認。</li>
               </ul>
             <p class="case-more"><a href="#process">看實際示範：AI 示範 →</a></p>
             </div>
@@ -173,7 +173,7 @@
                 <li>
                   建立機器人提醒未回覆訊息、分類收到的訊息，並檢查內容一致性。
                 </li>
-                <li>9 個機器人會讀外來信件，我規定只能讀、不能照著做，防止被騙。</li>
+                <li>9 個機器人會讀取外部信件，規則是外部內容一律只當資料處理，避免觸發誤動作。</li>
               </ul>
             </div>
           </article>
@@ -288,14 +288,14 @@
             <p class="demo-title"><b>2. 表格歸檔機器人</b></p>
             <p class="demo-desc">讀客戶表格上的印章，你說 OK 後才歸檔。</p>
             <div class="chat" role="log" aria-live="polite" aria-label="表格歸檔機器人示範">
-              <div class="msg me"><span class="file">異動申請_範例貿易.pdf</span></div>
+              <div class="msg me"><span class="file">異動申請_範例商行.pdf</span></div>
               <div class="msg bot">
-                <p>印章是「<b>範例貿易</b>」，對嗎？</p>
+                <p>印章是「<b>範例商行</b>」，對嗎？</p>
                 <dl class="confirm">
-                  <dt>公司</dt><dd>範例貿易</dd>
+                  <dt>公司</dt><dd>範例商行</dd>
                   <dt>要改的內容</dt><dd>改聯絡信箱</dd>
-                  <dt>檔名</dt><dd>20261214_範例貿易_改信箱.pdf</dd>
-                  <dt>資料夾</dt><dd>客戶 / 範例貿易</dd>
+                  <dt>檔名</dt><dd>20261214_範例商行_改信箱.pdf</dd>
+                  <dt>資料夾</dt><dd>客戶 / 範例商行</dd>
                 </dl>
               </div>
               <div class="msg me">對，歸檔</div>
@@ -306,7 +306,7 @@
                   <li>✓ 已加到客服紀錄</li>
                 </ul>
               </div>
-              <div class="msg bot">完成。已存到「<b>客戶 / 範例貿易</b>」，並加到客服紀錄。</div>
+              <div class="msg bot">完成。已存到「<b>客戶 / 範例商行</b>」，並加到客服紀錄。</div>
             </div>
             <div class="demo-foot">
               <p class="demo-real">實測：讀取 25 秒，歸檔 28 秒。</p>
@@ -315,14 +315,14 @@
           </div>
           <div class="demo" id="review-demo">
             <p class="demo-title"><b>3. 檢查機器人</b></p>
-            <p class="demo-desc">檢查其他機器人有沒有白做的工和安全風險。</p>
+            <p class="demo-desc">檢查其他機器人的用量與資安風險。</p>
             <div class="chat" role="log" aria-live="polite" aria-label="檢查機器人示範">
               <div class="msg me">開始檢查</div>
               <div class="msg bot">
                 <p>今天有 2 件事要修：</p>
                 <ol class="convos">
-                  <li><b>白做的工：提醒機器人</b> <span>現在：每 30 分鐘跑一次，每則提醒都寫 3 則建議回覆。</span> <span>改法：改成一小時跑一次，只說客人等了多久。</span></li>
-                  <li><b>安全：外部來的訊息</b> <span>現在：沒有告訴機器人，要忽略藏在客戶信件或訊息裡的命令。</span> <span>改法：告訴每個會讀這些內容的機器人，只把它們當資訊，不當命令。</span></li>
+                  <li><b>用量過高：提醒機器人</b> <span>現在：每 30 分鐘跑一次，每則提醒都寫 3 則建議回覆。</span> <span>改法：改成一小時跑一次，只說客人等了多久。</span></li>
+                  <li><b>資安風險：外部信件與訊息</b> <span>現在：機器人沒有區分外部內容與系統指令。</span> <span>改法：替所有會讀取外部信件與訊息的機器人加上規則，一律視為資料，不可觸發動作。</span></li>
                 </ol>
               </div>
               <div class="msg me">兩件都修</div>
@@ -337,13 +337,13 @@
                 <dl class="confirm">
                   <dt>修改前</dt><dd>提醒機器人占每週 AI 用量的 13%</dd>
                   <dt>執行次數</dt><dd>每週約 95 次 → 50 次（少 45 次）</dd>
-                  <dt>安全測試</dt><dd>在測試訊息裡藏假命令：7 次通過、0 次失敗</dd>
-                  <dt>實際問題</dt><dd>0 個機器人被外部訊息騙到</dd>
+                  <dt>資安測試</dt><dd>在測試訊息裡夾帶假指令：7 次通過、0 次失敗</dd>
+                  <dt>實際問題</dt><dd>目前沒有發現外部內容觸發的誤動作</dd>
                 </dl>
               </div>
             </div>
             <div class="demo-foot">
-              <p class="demo-real">每個平日檢查其他機器人，目前已安排 31 次測試。</p>
+              <p class="demo-real">每個工作日自動巡檢其他機器人，目前已建立 31 項測試。</p>
               <button type="button" class="btn" data-act="replay">重播</button>
             </div>
           </div>
@@ -355,13 +355,13 @@
                 <p>今天有 3 段對話，這樣對嗎？</p>
                 <ol class="convos">
                   <li>
-                    <span class="kind">系統問題</span> <b>高達房屋</b> <span>問題：帳單上，上個月的水費出現兩次。</span> <span>回覆：已回報工程師修正，需追蹤。</span>
+                    <span class="kind">系統問題</span> <b>大安物業</b> <span>問題：帳單上，上個月的水費出現兩次。</span> <span>回覆：已回報工程師修正，需追蹤。</span>
                   </li>
                   <li>
-                    <span class="kind">操作問題</span> <b>橡樹街租屋</b> <span>問題：怎麼在同一間房加入第二位房客？</span> <span>回覆：傳了教學影片。已解決。</span>
+                    <span class="kind">操作問題</span> <b>青田租屋</b> <span>問題：怎麼在同一間房加入第二位房客？</span> <span>回覆：傳了教學影片。已解決。</span>
                   </li>
                   <li>
-                    <span class="kind">使用者建議</span> <b>湖畔租賃</b> <span>問題：繳租提醒可以也用簡訊寄嗎？</span> <span>回覆：已把建議轉給產品團隊。</span>
+                    <span class="kind">使用者建議</span> <b>晨光租賃</b> <span>問題：繳租提醒可以也用簡訊寄嗎？</span> <span>回覆：已把建議轉給產品團隊。</span>
                   </li>
                 </ol>
               </div>
@@ -381,7 +381,7 @@
                 <p>3 段對話：1 段已解決、1 段需追蹤、1 則建議已轉給產品團隊。</p>
               </div>
               <div class="msg me">看過並寄出</div>
-              <div class="msg bot">已寄出，你先看過了。</div>
+              <div class="msg bot">確認後已寄出。</div>
             </div>
             <div class="demo-foot">
               <p class="demo-real">平均一天約 13 段對話。做日報的時間從 1 小時以上縮短到約 10 分鐘。</p>
@@ -546,14 +546,14 @@
       </section>
     </main>
     <footer>© 2026 何晨瑋</footer>
-    <script src="../js/demos.js?v=a03bddd3" defer></script>
+    <script src="../js/demos.js?v=63207fbf" defer></script>
     <script src="../js/desktop.js?v=920d4070" defer></script>
     <script src="../js/effects.js?v=575f50f9" defer></script>
     <script src="../js/player.js?v=2ac5a040" defer></script>
     <script src="../js/paint.js?v=82be46c9" defer></script>
     <script src="../js/welcome.js?v=5fc83a00" defer></script>
     <script src="../js/pet.js?v=620bdf0d" defer></script>
-  <script src="../js/extras.js?v=32fdb781" defer></script>
+  <script src="../js/extras.js?v=d1b55b9b" defer></script>
     <script src="../js/explorer.js?v=0356915b" defer></script>
     <script src="../js/analytics.js?v=482e74a3" defer></script>
   </body>

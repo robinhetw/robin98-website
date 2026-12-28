@@ -204,8 +204,8 @@ function t(en, zh) { return ZH ? zh : en; }
   var root = document.getElementById("filing-demo");
   if (!root) return;
   var d = chatDemo(root);
-  var COMPANIES = t(["Acme Trading", "Acme Logistics", "Acme Holdings"], ["範例貿易", "範例物流", "範例控股"]);
-  var FILE_OK = t("change-request_Acme.pdf", "異動申請_範例貿易.pdf");
+  var COMPANIES = t(["Acme Trading", "Acme Logistics", "Acme Holdings"], ["範例商行", "範例物流", "範例控股"]);
+  var FILE_OK = t("change-request_Acme.pdf", "異動申請_範例商行.pdf");
   var FILE_BLUR = t("scan_blurry-stamp.jpg", "印章模糊的掃描檔.jpg");
   var YES = t("Yes, file it", "對，歸檔");
   var NO = t("No, change company", "不對，換公司");
@@ -285,9 +285,9 @@ function t(en, zh) { return ZH ? zh : en; }
     ["Oak Street Rentals","How-to","How do I add a second tenant to a unit?","Sent the how-to video. Solved."],
     ["Lakeside Leasing","Suggestion","Could rent reminders also go out by text message?","Passed the idea to the product team."]
   ], [
-    ["高達房屋","系統問題","帳單上，上個月的水費出現兩次。","已回報工程師修正，需追蹤。"],
-    ["橡樹街租屋","操作問題","怎麼在同一間房加入第二位房客？","傳了教學影片。已解決。"],
-    ["湖畔租賃","使用者建議","繳租提醒可以也用簡訊寄嗎？","已把建議轉給產品團隊。"]
+    ["大安物業","系統問題","帳單上，上個月的水費出現兩次。","已回報工程師修正，需追蹤。"],
+    ["青田租屋","操作問題","怎麼在同一間房加入第二位房客？","傳了教學影片。已解決。"],
+    ["晨光租賃","使用者建議","繳租提醒可以也用簡訊寄嗎？","已把建議轉給產品團隊。"]
   ]);
   var MAKE = t("Make today\u2019s report", "做今天的日報");
   var OK = t("Looks right", "沒問題");
@@ -320,7 +320,7 @@ function t(en, zh) { return ZH ? zh : en; }
         d.msg("me", SEND);
         m.querySelector(".draft-tag").textContent = t("Sent by you", "已由你寄出");
         d.later(500, function () {
-          d.msg("bot", t("Sent. You checked it first.", "已寄出，你先看過了。"));
+          d.msg("bot", t("Sent after your review.", "確認後已寄出。"));
           d.finish();
         });
       }]])
@@ -453,19 +453,19 @@ function t(en, zh) { return ZH ? zh : en; }
   if (!root) return;
   var d = chatDemo(root);
   var ITEMS = t([
-    ["Wasted work: the reminder bot",
+    ["High usage: the reminder bot",
      "Now: it runs every 30 minutes and writes 3 suggested replies for every reminder.",
      "Fix: run once an hour and just say how long the customer has waited."],
-    ["Safety: messages from outside",
-     "Now: no bot is told to ignore orders hidden in customer emails or messages.",
-     "Fix: tell every bot that reads them to treat them as information, never as orders."]
+    ["Security: external emails and messages",
+     "Now: nothing separates external content from system instructions.",
+     "Fix: add a rule to every bot that reads them: external content is data and can’t trigger actions."]
   ], [
-    ["白做的工：提醒機器人",
+    ["用量過高：提醒機器人",
      "現在：每 30 分鐘跑一次，每則提醒都寫 3 則建議回覆。",
      "改法：改成一小時跑一次，只說客人等了多久。"],
-    ["安全：外部來的訊息",
-     "現在：沒有告訴機器人，要忽略藏在客戶信件或訊息裡的命令。",
-     "改法：告訴每個會讀這些內容的機器人，只把它們當資訊，不當命令。"]
+    ["資安風險：外部信件與訊息",
+     "現在：機器人沒有區分外部內容與系統指令。",
+     "改法：替所有會讀取外部信件與訊息的機器人加上規則，一律視為資料，不可觸發動作。"]
   ]);
   var FIX = t("Fix both", "兩件都修");
   var LATER = t("Not now", "先不要");
@@ -499,12 +499,12 @@ function t(en, zh) { return ZH ? zh : en; }
         var dl = d.node("dl", "confirm");
         t([["Before", "The reminder bot used 13% of our weekly AI usage"],
            ["Runs", "About 95 \u2192 50 times a week (45 fewer)"],
-           ["Safety tests", "Hid fake orders in test messages: 7 passed, 0 failed"],
-           ["Real problems", "0 bots tricked by outside messages"]],
+           ["Security tests", "Fake instructions planted in test messages: 7 passed, 0 failed"],
+           ["Real problems", "No actions triggered by external content so far"]],
           [["修改前", "提醒機器人占每週 AI 用量的 13%"],
            ["執行次數", "每週約 95 次 \u2192 50 次（少 45 次）"],
-           ["安全測試", "在測試訊息裡藏假命令：7 次通過、0 次失敗"],
-           ["實際問題", "0 個機器人被外部訊息騙到"]]).forEach(function (r) {
+           ["資安測試", "在測試訊息裡夾帶假指令：7 次通過、0 次失敗"],
+           ["實際問題", "目前沒有發現外部內容觸發的誤動作"]]).forEach(function (r) {
           dl.appendChild(d.node("dt", "", r[0])); dl.appendChild(d.node("dd", "", r[1]));
         });
         d.msg("bot", d.frag(d.node("p", "", t("Result:", "結果：")), dl));

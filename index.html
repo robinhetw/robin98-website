@@ -154,8 +154,8 @@
             <p class="kpi"><b>24</b> Routine tasks automated</p>
             <ul>
                 <li>The daily support report took the most time, so I&nbsp;automated it first. It went from over an hour to about 10 minutes. Support logs, monthly reports and client status updates followed.</li>
-                <li>I&nbsp;built everything with Claude Code at first, then turned the parts my colleagues needed into Grok bots they can use in Slack. AI wrote the code, and I&nbsp;designed and tested the workflows.</li>
-                <li>Mistakes in the support log are hard to spot, so nothing is saved until I&nbsp;confirm it. I&nbsp;also read the daily report before it goes out.</li>
+                <li>I&nbsp;built everything with Claude Code at first, then turned the parts my colleagues needed into Grok bots they can use in Slack. AI handles the implementation; I&nbsp;break down the workflows, set the acceptance criteria and test.</li>
+                <li>Errors in the support log are easy to miss, so I&nbsp;still sign off before an entry is saved or a&nbsp;daily report goes out.</li>
               </ul>
             <p class="case-more"><a href="#process">See it in action: AI demos →</a></p>
             </div>
@@ -174,7 +174,7 @@
                   Built bots to flag unanswered messages, triage incoming
                   messages, and check content for consistency.
                 </li>
-                <li>Nine bots read outside emails. They can’t act on what’s in them, so they’re harder to trick.</li>
+                <li>Nine bots read external emails. They treat that content as data only, so it can’t trigger actions.</li>
               </ul>
             </div>
           </article>
@@ -355,7 +355,7 @@
           </div>
           <div class="demo" id="review-demo">
             <p class="demo-title"><b>3. Review bot</b></p>
-            <p class="demo-desc">Checks the other bots for wasted work and safety risks.</p>
+            <p class="demo-desc">Checks the other bots for excess usage and security risks.</p>
             <div
               class="chat"
               role="log"
@@ -367,7 +367,7 @@
                 <p>2 things to fix today:</p>
                 <ol class="convos">
                   <li>
-                    <b>Wasted work: the reminder bot</b> <span
+                    <b>High usage: the reminder bot</b> <span
                       >Now: it runs every 30 minutes and writes 3 suggested
                       replies for every reminder.</span> <span
                       >Fix: run once an hour and just say how long the customer
@@ -375,11 +375,9 @@
                     >
                   </li>
                   <li>
-                    <b>Safety: messages from outside</b> <span
-                      >Now: no bot is told to ignore orders hidden in customer
-                      emails or messages.</span> <span
-                      >Fix: tell every bot that reads them to treat them as
-                      information, never as orders.</span
+                    <b>Security: external emails and messages</b> <span
+                      >Now: nothing separates external content from system instructions.</span> <span
+                      >Fix: add a&nbsp;rule to every bot that reads them: external content is data and can’t trigger actions.</span
                     >
                   </li>
                 </ol>
@@ -398,10 +396,10 @@
                   <dd>The reminder bot used 13% of our weekly AI usage</dd>
                   <dt>Runs</dt>
                   <dd>About 95 → 50 times a&nbsp;week (45 fewer)</dd>
-                  <dt>Safety tests</dt>
-                  <dd>Hid fake orders in test messages: 7 passed, 0 failed</dd>
+                  <dt>Security tests</dt>
+                  <dd>Fake instructions planted in test messages: 7 passed, 0 failed</dd>
                   <dt>Real problems</dt>
-                  <dd>0 bots tricked by outside messages</dd>
+                  <dd>No actions triggered by external content so far</dd>
                 </dl>
               </div>
             </div>
@@ -457,7 +455,7 @@
                 </p>
               </div>
               <div class="msg me">Read and send</div>
-              <div class="msg bot">Sent. You checked it first.</div>
+              <div class="msg bot">Sent after your review.</div>
             </div>
             <div class="demo-foot">
               <p class="demo-real">
@@ -663,14 +661,14 @@
       </section>
     </main>
     <footer>© 2026 Chen Wei He</footer>
-    <script src="js/demos.js?v=a03bddd3" defer></script>
+    <script src="js/demos.js?v=63207fbf" defer></script>
     <script src="js/desktop.js?v=920d4070" defer></script>
     <script src="js/effects.js?v=575f50f9" defer></script>
     <script src="js/player.js?v=2ac5a040" defer></script>
     <script src="js/paint.js?v=82be46c9" defer></script>
     <script src="js/welcome.js?v=5fc83a00" defer></script>
     <script src="js/pet.js?v=620bdf0d" defer></script>
-  <script src="js/extras.js?v=32fdb781" defer></script>
+  <script src="js/extras.js?v=d1b55b9b" defer></script>
     <script src="js/explorer.js?v=0356915b" defer></script>
     <script src="js/analytics.js?v=482e74a3" defer></script>
   </body>
